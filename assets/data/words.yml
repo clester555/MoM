@@ -1,0 +1,161 @@
+words:
+- cn: "睡觉"
+  py: "shuì jiào"
+  en: "sleep"
+  weight: 100
+- cn: "帮助"
+  py: "bāng zhù"
+  en: "help"
+  weight: 100
+- cn: "比赛"
+  py: "bǐ sài"
+  en: "competition; match"
+  weight: 100
+- cn: "担心"
+  py: "dān xīn"
+  en: "to worry"
+  weight: 100
+- cn: "当然"
+  py: "dāng rán"
+  en: "of course"
+  weight: 100
+- cn: "发现"
+  py: "fā xiàn"
+  en: "to discover; to find"
+  weight: 100
+- cn: "放心"
+  py: "fàng xīn"
+  en: "to feel relieved"
+  weight: 100
+- cn: "感冒"
+  py: "gǎn mào"
+  en: "to catch a cold"
+  weight: 100
+- cn: "公园"
+  py: "gōng yuán"
+  en: "park"
+  weight: 100
+- cn: "或者"
+  py: "huò zhě"
+  en: "or"
+  weight: 100
+- cn: "会议"
+  py: "huì yì"
+  en: "meeting; conference"
+  weight: 100
+- cn: "记得"
+  py: "jì de"
+  en: "to remember"
+  weight: 100
+- cn: "几乎"
+  py: "jī hū"
+  en: "almost"
+  weight: 100
+- cn: "检查"
+  py: "jiǎn chá"
+  en: "to check; to examine"
+  weight: 100
+- cn: "简单"
+  py: "jiǎn dān"
+  en: "simple"
+  weight: 100
+- cn: "健康"
+  py: "jiàn kāng"
+  en: "healthy; health"
+  weight: 100
+- cn: "介绍"
+  py: "jiè shào"
+  en: "to introduce"
+  weight: 100
+- cn: "举手"
+  py: "jǔ shǒu"
+  en: "to raise a hand"
+  weight: 100
+- cn: "决定"
+  py: "jué dìng"
+  en: "to decide; decision"
+  weight: 100
+- cn: "开始"
+  py: "kāi shǐ"
+  en: "to start; beginning"
+  weight: 100
+- cn: "练习"
+  py: "liàn xí"
+  en: "to practice; exercise"
+  weight: 100
+- cn: "了解"
+  py: "liǎo jiě"
+  en: "to understand; to find out"
+  weight: 100
+- cn: "旅行"
+  py: "lǚ xíng"
+  en: "travel; trip"
+  weight: 100
+- cn: "努力"
+  py: "nǔ lì"
+  en: "to work hard; effort"
+  weight: 100
+- cn: "爬山"
+  py: "pá shān"
+  en: "to climb a mountain"
+  weight: 100
+- cn: "年轻"
+  py: "nián qīng"
+  en: "young"
+  weight: 100
+- cn: "清楚"
+  py: "qīng chu"
+  en: "clear; clearly"
+  weight: 100
+- cn: "如果"
+  py: "rú guǒ"
+  en: "if"
+  weight: 100
+- cn: "声音"
+  py: "shēng yīn"
+  en: "sound; voice"
+  weight: 100
+- cn: "世界"
+  py: "shì jiè"
+  en: "world"
+  weight: 100
+- cn: "事情"
+  py: "shì qing"
+  en: "matter; thing"
+  weight: 100
+- cn: "舒服"
+  py: "shū fu"
+  en: "comfortable"
+  weight: 100
+- cn: "提高"
+  py: "tí gāo"
+  en: "to improve; to raise"
+  weight: 100
+- cn: "突然"
+  py: "tū rán"
+  en: "suddenly"
+  weight: 100
+- cn: "完成"
+  py: "wán chéng"
+  en: "to complete; finish"
+  weight: 100
+- cn: "忘记"
+  py: "wàng jì"
+  en: "to forget"
+  weight: 100
+- cn: "相信"
+  py: "xiāng xìn"
+  en: "to believe"
+  weight: 100
+- cn: "一样"
+  py: "yí yàng"
+  en: "same; alike"
+  weight: 100
+- cn: "影响"
+  py: "yǐng xiǎng"
+  en: "to influence; effect"
+  weight: 100
+- cn: "注意"
+  py: "zhù yì"
+  en: "to pay attention"
+  weight: 100

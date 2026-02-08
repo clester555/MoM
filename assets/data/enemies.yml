@@ -1,0 +1,139 @@
+enemies:
+  - type: "skeleton"
+    name: "Skeleton"
+    visionDistance: 300
+    leashDistance: 300
+    haste: 3
+    isUndead: true
+    isHostile: true
+  - type: "goblin"
+    name: "Goblin"
+    race: "goblin"
+    visionDistance: 250
+    leashDistance: 300
+    haste: 5.0
+    isUndead: false
+    isHostile: true
+  - type: "bat"
+    name: "Giant Bat"
+    race: "bat"
+    visionDistance: 350
+    leashDistance: 300
+    haste: 4.5
+    canFly: true
+    ignoreTerrain: true
+    isUndead: false
+    isHostile: true
+  - type: "spider"
+    name: "Giant Spider"
+    race: "spider"
+    visionDistance: 260
+    leashDistance: 300
+    haste: 4.0
+    isUndead: false
+    isHostile: true
+  - type: "scorpion"
+    name: "Giant Scorpion"
+    race: "scorpion"
+    visionDistance: 260
+    leashDistance: 300
+    haste: 4.0
+    isUndead: false
+    isHostile: true
+  - type: "ice_imp"
+    name: "Ice Imp"
+    race: "ice_imp"
+    visionDistance: 260
+    leashDistance: 300
+    haste: 4.2
+    isUndead: false
+    isHostile: true
+    damage:
+      physical: 4
+      cold: 12
+    resist:
+      cold: 20
+  - type: "ash_golem"
+    name: "Ash Golem"
+    race: "ash_golem"
+    visionDistance: 240
+    leashDistance: 320
+    haste: 3.0
+    isUndead: false
+    isHostile: true
+    damage:
+      physical: 10
+      heat: 14
+    resist:
+      heat: 30
+  - type: "storm_imp"
+    name: "Storm Imp"
+    race: "storm_imp"
+    visionDistance: 270
+    leashDistance: 300
+    haste: 4.6
+    isUndead: false
+    isHostile: true
+    damage:
+      physical: 3
+      energy: 14
+    resist:
+      energy: 30
+  - type: "croc"
+    name: "Swamp Croc"
+    race: "croc"
+    visionDistance: 240
+    leashDistance: 320
+    haste: 2.5
+    isUndead: false
+    isHostile: true
+    damage:
+      physical: 12
+    resist:
+  - type: "shroom"
+    name: "Shroom"
+    race: "shroom"
+    visionDistance: 230
+    leashDistance: 300
+    haste: 3.2
+    isUndead: false
+    isHostile: true
+    damage:
+      physical: 2
+      poison: 12
+    resist:
+      poison: 30
+  - type: "sabertooth"
+    name: "Sabertooth Tiger"
+    race: "sabertooth"
+    visionDistance: 280
+    leashDistance: 320
+    haste: 4.2
+    isUndead: false
+    isHostile: true
+    damage:
+      physical: 14
+      cold: 6
+    resist:
+      cold: 20
+  - type: "mammoth"
+    name: "Mammoth"
+    race: "mammoth"
+    visionDistance: 240
+    leashDistance: 340
+    haste: 2.2
+    isUndead: false
+    isHostile: true
+    damage:
+      physical: 20
+      cold: 8
+    resist:
+      cold: 40
+  - type: "warlock"
+    name: "Warlock"
+    race: "warlock"
+    visionDistance: 280
+    leashDistance: 320
+    haste: 4.0
+    isUndead: false
+    isHostile: true

@@ -1,0 +1,65 @@
+spells:
+  - name: "Fireball"
+    type: "damage"
+    desc: "Hurl a blazing orb that explodes on impact."
+    cooldownMs: 60000
+    combatOnly: true
+    stats:
+      minDamage: 40
+      maxDamage: 70
+      baseDamage: 55
+      levelBonus: 0.1
+  - name: "Lightning"
+    type: "damage"
+    desc: "Strike an enemy with a bolt of energy."
+    cooldownMs: 60000
+    combatOnly: true
+    stats:
+      minDamage: 40
+      maxDamage: 70
+      baseDamage: 55
+      levelBonus: 0.1
+  - name: "Freeze"
+    type: "damage"
+    desc: "Blast an enemy with freezing cold."
+    cooldownMs: 60000
+    combatOnly: true
+    stats:
+      minDamage: 40
+      maxDamage: 70
+      baseDamage: 55
+      levelBonus: 0.1
+  - name: "Heal"
+    type: "healing"
+    desc: "Restore a portion of your health over a brief moment."
+    cooldownMs: 60000
+    combatOnly: false
+    stats:
+      minHeal: 15
+      maxHeal: 25
+      baseHeal: 20
+      levelBonus: 0.1
+  - name: "Regen"
+    type: "healing"
+    desc: "Regenerate health over time."
+    cooldownMs: 60000
+    combatOnly: false
+  - name: "Slow"
+    type: "debuff"
+    desc: "Reduce an enemy's speed for a short duration."
+    cooldownMs: 60000
+    combatOnly: false
+    stats:
+      slowPct: 0.30
+      levelBonusPct: 0.02
+      durationMs: 20000
+      durationBonusMs: 1000
+  - name: "Speed"
+    type: "buff"
+    desc: "Increase your movement speed for a time."
+    cooldownMs: 180000
+    combatOnly: false
+    stats:
+      speedBonusPct: 0.10
+      levelBonusPct: 0.10
+      durationMs: 120000

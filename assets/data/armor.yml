@@ -1,0 +1,19 @@
+armor:
+  - slot: "head"
+    label: "Helm"
+    baseDefense: 40
+  - slot: "feet"
+    label: "Boots"
+    baseDefense: 20
+  - slot: "body"
+    label: "Armor"
+    baseDefense: 80
+  - slot: "shield"
+    label: "Shield"
+    baseDefense: 60
+  - slot: "gloves"
+    label: "Gloves"
+    baseDefense: 30
+  - slot: "belt"
+    label: "Belt"
+    baseDefense: 10

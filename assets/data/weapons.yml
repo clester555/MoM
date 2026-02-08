@@ -1,0 +1,19 @@
+weapons:
+  - key: "sword"
+    name: "Sword"
+    baseDamage: 100
+  - key: "axe"
+    name: "Axe"
+    baseDamage: 110
+  - key: "spear"
+    name: "Spear"
+    baseDamage: 90
+  - key: "staff"
+    name: "Staff"
+    baseDamage: 80
+  - key: "dagger"
+    name: "Dagger"
+    baseDamage: 70
+  - key: "wand"
+    name: "Wand"
+    baseDamage: 35

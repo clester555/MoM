@@ -1,0 +1,321 @@
+races:
+  - key: "human"
+    name: "Human"
+    base:
+      maxHp: 100
+      attack: 100
+      defense: 100
+      dodgeSkill: 50
+      dodgeCap: 500
+      critSkill: 50
+      critCap: 500
+      gatheringSkill: 100
+      miningSkill: 100
+      haste: 4.0
+      speed: 100
+      unarmedDamage: 40
+      regen: 5
+      resist: {"heat": 0, "cold": 0, "energy": 0, "poison": 0, "acid": 0, "magic": 0}
+    isHumanoid: true
+    allowedProfessions: ["Warrior", "Cleric", "Ranger", "Thief", "Assassin", "Mage"]
+    isUndead: false
+    isHostile: false
+  - key: "skeleton"
+    name: "Skeleton"
+    base:
+      maxHp: 80
+      attack: 80
+      defense: 90
+      dodgeSkill: 50
+      dodgeCap: 500
+      critSkill: 50
+      critCap: 500
+      gatheringSkill: 1
+      miningSkill: 1
+      haste: 5.5
+      speed: 80
+      unarmedDamage: 50
+      regen: 2
+      resist: {"heat": 100, "cold": 100, "energy": 100, "poison": 100, "acid": 100, "magic": 100}
+    isHumanoid: true
+    allowedProfessions: ["Warrior", "Assassin"]
+    isUndead: true
+    isHostile: true
+    visionDistance: 300
+    leashDistance: 300
+  - key: "goblin"
+    name: "Goblin"
+    base:
+      maxHp: 75
+      attack: 90
+      defense: 90
+      dodgeSkill: 55
+      dodgeCap: 500
+      critSkill: 50
+      critCap: 500
+      gatheringSkill: 1
+      miningSkill: 1
+      haste: 5.0
+      speed: 100
+      unarmedDamage: 45
+      regen: 4
+      resist: {"heat": 100, "cold": 20, "energy": 50, "poison": 100, "acid": 100, "magic": 100}
+    isHumanoid: true
+    allowedProfessions: ["Warrior", "Assassin", "Thief", "Mage"]
+    isUndead: false
+    isHostile: true
+    visionDistance: 250
+    leashDistance: 300
+  - key: "bat"
+    name: "Bat"
+    base:
+      maxHp: 60
+      attack: 60
+      defense: 30
+      dodgeSkill: 60
+      dodgeCap: 500
+      critSkill: 40
+      critCap: 500
+      gatheringSkill: 1
+      miningSkill: 1
+      haste: 4.5
+      speed: 180
+      unarmedDamage: 25
+      regen: 2
+      resist: {"heat": 20, "cold": 20, "energy": 20, "poison": 20, "acid": 20, "magic": 20}
+    isHumanoid: false
+    allowedProfessions: []
+    isUndead: false
+    isHostile: true
+    visionDistance: 350
+    leashDistance: 300
+  - key: "spider"
+    name: "Spider"
+    base:
+      maxHp: 50
+      attack: 55
+      defense: 25
+      dodgeSkill: 55
+      dodgeCap: 500
+      critSkill: 40
+      critCap: 500
+      gatheringSkill: 1
+      miningSkill: 1
+      haste: 4.0
+      speed: 120
+      unarmedDamage: 20
+      regen: 1
+      resist: {"heat": 10, "cold": 10, "energy": 10, "poison": 50, "acid": 20, "magic": 10}
+    isHumanoid: false
+    allowedProfessions: []
+    isUndead: false
+    isHostile: true
+    visionDistance: 260
+    leashDistance: 300
+  - key: "scorpion"
+    name: "Scorpion"
+    base:
+      maxHp: 80
+      attack: 70
+      defense: 35
+      dodgeSkill: 50
+      dodgeCap: 500
+      critSkill: 40
+      critCap: 500
+      gatheringSkill: 1
+      miningSkill: 1
+      haste: 4.0
+      speed: 140
+      unarmedDamage: 28
+      regen: 2
+      resist: {"heat": 15, "cold": 10, "energy": 10, "poison": 70, "acid": 30, "magic": 10}
+    isHumanoid: false
+    allowedProfessions: []
+    isUndead: false
+    isHostile: true
+    visionDistance: 260
+    leashDistance: 300
+  - key: "ice_imp"
+    name: "Ice Imp"
+    base:
+      maxHp: 65
+      attack: 70
+      defense: 40
+      dodgeSkill: 55
+      dodgeCap: 500
+      critSkill: 45
+      critCap: 500
+      gatheringSkill: 1
+      miningSkill: 1
+      haste: 4.2
+      speed: 130
+      unarmedDamage: 24
+      regen: 2
+      resist: {"heat": 10, "cold": 60, "energy": 20, "poison": 25, "acid": 15, "magic": 20}
+    isHumanoid: false
+    allowedProfessions: []
+    isUndead: false
+    isHostile: true
+    visionDistance: 260
+    leashDistance: 300
+  - key: "ash_golem"
+    name: "Ash Golem"
+    base:
+      maxHp: 140
+      attack: 90
+      defense: 120
+      dodgeSkill: 30
+      dodgeCap: 500
+      critSkill: 30
+      critCap: 500
+      gatheringSkill: 1
+      miningSkill: 1
+      haste: 3.0
+      speed: 70
+      unarmedDamage: 55
+      regen: 3
+      resist: {"heat": 70, "cold": 10, "energy": 20, "poison": 30, "acid": 20, "magic": 20}
+    isHumanoid: false
+    allowedProfessions: []
+    isUndead: false
+    isHostile: true
+    visionDistance: 240
+    leashDistance: 320
+  - key: "storm_imp"
+    name: "Storm Imp"
+    base:
+      maxHp: 60
+      attack: 75
+      defense: 35
+      dodgeSkill: 60
+      dodgeCap: 500
+      critSkill: 45
+      critCap: 500
+      gatheringSkill: 1
+      miningSkill: 1
+      haste: 4.6
+      speed: 150
+      unarmedDamage: 22
+      regen: 2
+      resist: {"heat": 20, "cold": 20, "energy": 60, "poison": 20, "acid": 15, "magic": 20}
+    isHumanoid: false
+    allowedProfessions: []
+    isUndead: false
+    isHostile: true
+    visionDistance: 260
+    leashDistance: 300
+  - key: "croc"
+    name: "Swamp Croc"
+    base:
+      maxHp: 120
+      attack: 95
+      defense: 110
+      dodgeSkill: 35
+      dodgeCap: 500
+      critSkill: 35
+      critCap: 500
+      gatheringSkill: 1
+      miningSkill: 1
+      haste: 2.5
+      speed: 90
+      unarmedDamage: 60
+      regen: 2
+      resist: {"heat": 20, "cold": 10, "energy": 20, "poison": 40, "acid": 20, "magic": 20}
+    isHumanoid: false
+    allowedProfessions: []
+    isUndead: false
+    isHostile: true
+    visionDistance: 240
+    leashDistance: 320
+  - key: "shroom"
+    name: "Shroom"
+    base:
+      maxHp: 70
+      attack: 60
+      defense: 60
+      dodgeSkill: 30
+      dodgeCap: 500
+      critSkill: 30
+      critCap: 500
+      gatheringSkill: 1
+      miningSkill: 1
+      haste: 3.2
+      speed: 80
+      unarmedDamage: 24
+      regen: 3
+      resist: {"heat": 10, "cold": 20, "energy": 10, "poison": 70, "acid": 30, "magic": 20}
+    isHumanoid: false
+    allowedProfessions: []
+    isUndead: false
+    isHostile: true
+    visionDistance: 230
+    leashDistance: 300
+  - key: "sabertooth"
+    name: "Sabertooth Tiger"
+    base:
+      maxHp: 90
+      attack: 110
+      defense: 70
+      dodgeSkill: 55
+      dodgeCap: 500
+      critSkill: 55
+      critCap: 500
+      gatheringSkill: 1
+      miningSkill: 1
+      haste: 4.2
+      speed: 140
+      unarmedDamage: 50
+      regen: 2
+      resist: {"heat": 15, "cold": 40, "energy": 20, "poison": 25, "acid": 20, "magic": 20}
+    isHumanoid: false
+    allowedProfessions: []
+    isUndead: false
+    isHostile: true
+    visionDistance: 280
+    leashDistance: 320
+  - key: "mammoth"
+    name: "Mammoth"
+    base:
+      maxHp: 220
+      attack: 140
+      defense: 140
+      dodgeSkill: 20
+      dodgeCap: 500
+      critSkill: 25
+      critCap: 500
+      gatheringSkill: 1
+      miningSkill: 1
+      haste: 2.2
+      speed: 55
+      unarmedDamage: 90
+      regen: 3
+      resist: {"heat": 20, "cold": 90, "energy": 30, "poison": 40, "acid": 30, "magic": 30}
+    isHumanoid: false
+    allowedProfessions: []
+    isUndead: false
+    isHostile: true
+    visionDistance: 240
+    leashDistance: 340
+  - key: "warlock"
+    name: "Warlock"
+    base:
+      maxHp: 85
+      attack: 80
+      defense: 70
+      dodgeSkill: 50
+      dodgeCap: 500
+      critSkill: 50
+      critCap: 500
+      gatheringSkill: 1
+      miningSkill: 1
+      haste: 4.0
+      speed: 110
+      unarmedDamage: 35
+      regen: 2
+      resist: {"heat": 40, "cold": 40, "energy": 40, "poison": 40, "acid": 40, "magic": 50}
+    isHumanoid: true
+    allowedProfessions: ["Mage"]
+    isUndead: false
+    isHostile: true
+    visionDistance: 280
+    leashDistance: 320

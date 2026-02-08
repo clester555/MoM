@@ -1,0 +1,197 @@
+sentences:
+- en: "I want to sleep now."
+  cn: "我 现 在 想 睡觉 。"
+  py: "wo3 xian4 zai4 xiang3 shui4 jiao4 ."
+  weight: 100
+- en: "Please help me today."
+  cn: "请 你 今 天 帮助 我 。"
+  py: "qing3 ni3 jin1 tian1 bang1 zhu4 wo3 ."
+  weight: 100
+- en: "Don't worry about me."
+  cn: "你 不 要 担心 我 。"
+  py: "ni3 bu4 yao4 dan1 xin1 wo3 ."
+  weight: 100
+- en: "He is of course coming."
+  cn: "他 当 然 会 来 。"
+  py: "ta1 dang1 ran2 hui4 lai2 ."
+  weight: 100
+- en: "I discovered a problem."
+  cn: "我 发 现 一 个 问题 。"
+  py: "wo3 fa1 xian4 yi2 ge4 wen4 ti2 ."
+  weight: 100
+- en: "You can feel relieved."
+  cn: "你 可 以 放心 了 。"
+  py: "ni3 ke3 yi3 fang4 xin1 le ."
+  weight: 100
+- en: "He caught a cold yesterday."
+  cn: "他 昨 天 感冒 了 。"
+  py: "ta1 zuo2 tian1 gan3 mao4 le ."
+  weight: 100
+- en: "We are going to the park."
+  cn: "我 们 去 公园 玩 。"
+  py: "wo3 men qu4 gong1 yuan2 wan2 ."
+  weight: 100
+- en: "You can choose either one."
+  cn: "你 或者 选 这 个 。"
+  py: "ni3 huo4 zhe3 xuan3 zhe4 ge4 ."
+  weight: 100
+- en: "We have a meeting today."
+  cn: "我 们 今 天 有 会议 。"
+  py: "wo3 men jin1 tian1 you3 hui4 yi4 ."
+  weight: 100
+- en: "I still remember it."
+  cn: "我 还 记得 这 件 事 。"
+  py: "wo3 hai2 ji4 de zhe4 jian4 shi4 ."
+  weight: 100
+- en: "We almost missed it."
+  cn: "我 们 几乎 没 看 到 。"
+  py: "wo3 men ji1 hu1 mei2 kan4 dao4 ."
+  weight: 100
+- en: "Please check the answer."
+  cn: "请 检查 一 下 答案 。"
+  py: "qing3 jian3 cha2 yi2 xia4 da2 an4 ."
+  weight: 100
+- en: "This question is simple."
+  cn: "这 个 问题 很 简单 。"
+  py: "zhe4 ge4 wen4 ti2 hen3 jian3 dan1 ."
+  weight: 100
+- en: "He is very healthy."
+  cn: "他 身 体 很 健康 。"
+  py: "ta1 shen1 ti3 hen3 jian4 kang1 ."
+  weight: 100
+- en: "Let me introduce him."
+  cn: "我 来 介绍 一 下 他 。"
+  py: "wo3 lai2 jie4 shao4 yi2 xia4 ta1 ."
+  weight: 100
+- en: "Please raise your hands."
+  cn: "请 大 家 举 手 。"
+  py: "qing3 da4 jia1 ju3 shou3 ."
+  weight: 100
+- en: "I already made a decision."
+  cn: "我 已 经 决定 了 。"
+  py: "wo3 yi3 jing1 jue2 ding4 le ."
+  weight: 100
+- en: "Class is starting now."
+  cn: "现 在 开始 上课 了 。"
+  py: "xian4 zai4 kai1 shi3 shang4 ke4 le ."
+  weight: 100
+- en: "We practice speaking daily."
+  cn: "我 们 天 天 练习 说话 。"
+  py: "wo3 men tian1 tian1 lian4 xi2 shuo1 hua4 ."
+  weight: 100
+- en: "I want to understand it."
+  cn: "我 想 更 了解 它 。"
+  py: "wo3 xiang3 geng4 liao3 jie3 ta1 ."
+  weight: 100
+- en: "They love traveling together."
+  cn: "他 们 一 起 旅行 。"
+  py: "ta1 men yi4 qi3 lv3 xing2 ."
+  weight: 100
+- en: "You must work harder."
+  cn: "你 要 更 努力 。"
+  py: "ni3 yao4 geng4 nu3 li4 ."
+  weight: 100
+- en: "We often climb mountains."
+  cn: "我 们 常 常 爬山 。"
+  py: "wo3 men chang2 chang2 pa2 shan1 ."
+  weight: 100
+- en: "She is very young."
+  cn: "她 还 很 年轻 。"
+  py: "ta1 hai2 hen3 nian2 qing1 ."
+  weight: 100
+- en: "Please speak clearly."
+  cn: "请 说 得 清楚 一 点 。"
+  py: "qing3 shuo1 de qing1 chu3 yi4 dian3 ."
+  weight: 100
+- en: "If you have time."
+  cn: "如 果 你 有 时 间 。"
+  py: "ru2 guo3 ni3 you3 shi2 jian1 ."
+  weight: 100
+- en: "I heard a strange sound."
+  cn: "我 听 到 奇 怪 的 声音 。"
+  py: "wo3 ting1 dao4 qi2 guai4 de sheng1 yin1 ."
+  weight: 100
+- en: "He wants to see the world."
+  cn: "他 想 看 看 世界 。"
+  py: "ta1 xiang3 kan4 kan4 shi4 jie4 ."
+  weight: 100
+- en: "This matter is important."
+  cn: "这 件 事情 很 重 要 。"
+  py: "zhe4 jian4 shi4 qing hen3 zhong4 yao4 ."
+  weight: 100
+- en: "This chair is comfortable."
+  cn: "这 把 椅子 很 舒服 。"
+  py: "zhe4 ba3 yi3 zi hen3 shu1 fu2 ."
+  weight: 100
+- en: "I want to improve myself."
+  cn: "我 想 提 高 自己 。"
+  py: "wo3 xiang3 ti2 gao1 zi4 ji3 ."
+  weight: 100
+- en: "He suddenly stopped talking."
+  cn: "他 突然 不 说话 了 。"
+  py: "ta1 tu1 ran2 bu4 shuo1 hua4 le ."
+  weight: 100
+- en: "We finally completed it."
+  cn: "我 们 终 于 完成 了 。"
+  py: "wo3 men zhong1 yu2 wan2 cheng2 le ."
+  weight: 100
+- en: "I forgot to bring it."
+  cn: "我 忘记 带 它 了 。"
+  py: "wo3 wang4 ji4 dai4 ta1 le ."
+  weight: 100
+- en: "I truly believe you."
+  cn: "我 真 的 相信 你 。"
+  py: "wo3 zhen1 de xiang1 xin4 ni3 ."
+  weight: 100
+- en: "We are exactly the same."
+  cn: "我 们 完 全 一样 。"
+  py: "wo3 men wan2 quan2 yi2 yang4 ."
+  weight: 100
+- en: "This will influence him."
+  cn: "这 会 影 响 他 。"
+  py: "zhe4 hui4 ying3 xiang3 ta1 ."
+  weight: 100
+- en: "Please pay attention carefully."
+  cn: "请 注 意 听 老师 。"
+  py: "qing3 zhu4 yi4 ting1 lao3 shi1 ."
+  weight: 100
+- en: "The match starts soon."
+  cn: "比赛 马 上 开始 。"
+  py: "bi3 sai4 ma3 shang4 kai1 shi3 ."
+  weight: 100
+- en: "I am not worried now."
+  cn: "我 现 在 不 担心 。"
+  py: "wo3 xian4 zai4 bu4 dan1 xin1 ."
+  weight: 100
+- en: "He feels very comfortable."
+  cn: "他 觉 得 很 舒服 。"
+  py: "ta1 jue2 de hen3 shu1 fu2 ."
+  weight: 100
+- en: "We completed the practice."
+  cn: "我 们 完成 了 练习 。"
+  py: "wo3 men wan2 cheng2 le lian4 xi2 ."
+  weight: 100
+- en: "I discovered this mistake."
+  cn: "我 发 现 这 个 错误 。"
+  py: "wo3 fa1 xian4 zhe4 ge4 cuo4 wu4 ."
+  weight: 100
+- en: "Try to understand more."
+  cn: "努 力 多 了解 一 点 。"
+  py: "nu3 li4 duo1 liao3 jie3 yi4 dian3 ."
+  weight: 100
+- en: "I remember it clearly."
+  cn: "我 记得 很 清楚 。"
+  py: "wo3 ji4 de hen3 qing1 chu3 ."
+  weight: 100
+- en: "He decided to go traveling."
+  cn: "他 决定 去 旅行 。"
+  py: "ta1 jue2 ding4 qu4 lv3 xing2 ."
+  weight: 100
+- en: "Please help him quickly."
+  cn: "请 快 帮助 他 。"
+  py: "qing3 kuai4 bang1 zhu4 ta1 ."
+  weight: 100
+- en: "Of course I remember."
+  cn: "我 当 然 还 记得 。"
+  py: "wo3 dang1 ran2 hai2 ji4 de ."
+  weight: 100
