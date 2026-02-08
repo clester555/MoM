@@ -43,6 +43,7 @@ export class Cave_Scene extends Phaser.Scene {
         this.lootPool = Array.isArray(this.caveData?.lootPool) ? this.caveData.lootPool : [];
         this.dragState = null;
         this.joystick = null;
+        this.joystickEnabled = !!this.caveData?.joystickEnabled;
         this.spellHotbarSpells = Array.isArray(this.caveData?.spellHotbar) ? this.caveData.spellHotbar : [];
 
         this.buildLevel(this.currentLevel);
@@ -200,6 +201,7 @@ export class Cave_Scene extends Phaser.Scene {
         this.registerWindowDrag(this.combatWindow);
 
         this.buildVirtualJoystick();
+        this.setVirtualJoystickEnabled(this.joystickEnabled);
     }
 
     update(_, delta) {
@@ -282,6 +284,19 @@ export class Cave_Scene extends Phaser.Scene {
         this.scale.on('resize', () => this.layoutVirtualJoystick());
     }
 
+    setVirtualJoystickEnabled(enabled) {
+        this.joystickEnabled = !!enabled;
+        if (!this.joystick) {
+            return;
+        }
+        const visible = this.joystickEnabled;
+        this.joystick.base.setVisible(visible);
+        this.joystick.knob.setVisible(visible);
+        if (!visible) {
+            this.handleJoystickPointerUp();
+        }
+    }
+
     layoutVirtualJoystick() {
         if (!this.joystick) {
             return;
@@ -298,7 +313,7 @@ export class Cave_Scene extends Phaser.Scene {
     }
 
     handleJoystickPointerDown(pointer) {
-        if (!this.joystick) {
+        if (!this.joystick || !this.joystickEnabled) {
             return false;
         }
         const x = Number.isFinite(pointer.x) ? pointer.x : pointer.worldX;
@@ -319,7 +334,7 @@ export class Cave_Scene extends Phaser.Scene {
     }
 
     handleJoystickPointerMove(pointer) {
-        if (!this.joystick?.active) {
+        if (!this.joystick?.active || !this.joystickEnabled) {
             return;
         }
         if (this.joystick.pointerId !== null && pointer.id !== this.joystick.pointerId) {
@@ -358,6 +373,9 @@ export class Cave_Scene extends Phaser.Scene {
     }
 
     getJoystickVector() {
+        if (!this.joystickEnabled) {
+            return { x: 0, y: 0 };
+        }
         return this.joystick?.active ? this.joystick.vector : { x: 0, y: 0 };
     }
 

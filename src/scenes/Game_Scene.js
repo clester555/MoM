@@ -54,6 +54,7 @@ export class Game_Scene extends Phaser.Scene {
         this.difficulty = 'normal';
         this.choiceCount = 4;
         this.ttsEnabled = true;
+        this.joystickEnabled = false;
         this.ttsVoices = [];
         this.ttsVoicesReady = false;
         this.ttsVoicePrefs = { en: null, zh: null };
@@ -168,9 +169,11 @@ export class Game_Scene extends Phaser.Scene {
             onPinyinChange: (mode) => this.setPinyinMode(mode),
             onDifficultyChange: (level) => this.setDifficulty(level),
             onTtsChange: (enabled) => this.setTtsEnabled(enabled),
-            onVoicePicker: () => this.openVoicePicker()
+            onVoicePicker: () => this.openVoicePicker(),
+            onJoystickChange: (enabled) => this.setVirtualJoystickEnabled(enabled)
         });
         this.settingsWindow.setTtsEnabled(this.ttsEnabled);
+        this.settingsWindow.setJoystickEnabled(this.joystickEnabled);
         if (this.voicePickerWindow?.setCallbacks) {
             this.voicePickerWindow.setCallbacks({
                 onSelectVoice: (lang, name) => this.setVoicePreference(lang, name),
@@ -323,6 +326,7 @@ export class Game_Scene extends Phaser.Scene {
             this.uiPointerDown = true;
         });
         this.buildVirtualJoystick();
+        this.setVirtualJoystickEnabled(this.joystickEnabled);
         this.movementSystem = new MovementSystem({
             scene: this,
             playerCircle: this.playerCircle,
@@ -443,6 +447,22 @@ export class Game_Scene extends Phaser.Scene {
         this.scale.on('resize', () => this.layoutVirtualJoystick());
     }
 
+    setVirtualJoystickEnabled(enabled) {
+        this.joystickEnabled = !!enabled;
+        if (this.settingsWindow?.setJoystickEnabled) {
+            this.settingsWindow.setJoystickEnabled(this.joystickEnabled);
+        }
+        if (!this.joystick) {
+            return;
+        }
+        const visible = this.joystickEnabled;
+        this.joystick.base.setVisible(visible);
+        this.joystick.knob.setVisible(visible);
+        if (!visible) {
+            this.handleJoystickPointerUp();
+        }
+    }
+
     layoutVirtualJoystick() {
         if (!this.joystick) {
             return;
@@ -459,7 +479,7 @@ export class Game_Scene extends Phaser.Scene {
     }
 
     handleJoystickPointerDown(pointer) {
-        if (!this.joystick) {
+        if (!this.joystick || !this.joystickEnabled) {
             return false;
         }
         const x = Number.isFinite(pointer.x) ? pointer.x : pointer.worldX;
@@ -480,7 +500,7 @@ export class Game_Scene extends Phaser.Scene {
     }
 
     handleJoystickPointerMove(pointer) {
-        if (!this.joystick?.active) {
+        if (!this.joystick?.active || !this.joystickEnabled) {
             return;
         }
         if (this.joystick.pointerId !== null && pointer.id !== this.joystick.pointerId) {
@@ -519,6 +539,9 @@ export class Game_Scene extends Phaser.Scene {
     }
 
     getJoystickVector() {
+        if (!this.joystickEnabled) {
+            return { x: 0, y: 0 };
+        }
         return this.joystick?.active ? this.joystick.vector : { x: 0, y: 0 };
     }
 
@@ -1109,7 +1132,7 @@ export class Game_Scene extends Phaser.Scene {
             this.inventoryWindow.setVisible(false);
         }
         this.scene.pause();
-            this.scene.launch('cave-scene', {
+        this.scene.launch('cave-scene', {
             seed: caveSeed,
             levels: caveLevels,
             biomeLevel,
@@ -1117,6 +1140,7 @@ export class Game_Scene extends Phaser.Scene {
             words: this.words,
             pinyinMode: this.pinyinMode,
             choiceCount: this.choiceCount,
+            joystickEnabled: this.joystickEnabled,
             spellHotbar: this.inventoryWindow?.getActiveSpells ? this.inventoryWindow.getActiveSpells() : [],
             inventorySystem: this.inventorySystem,
             lootPool: this.lootPool,
@@ -1674,6 +1698,7 @@ export class Game_Scene extends Phaser.Scene {
                 difficulty: this.difficulty,
                 debugSpawnPoints: this.debugSpawnPoints,
                 ttsEnabled: this.ttsEnabled,
+                joystickEnabled: this.joystickEnabled,
                 ttsVoicePrefs: { ...this.ttsVoicePrefs },
                 ttsPreviewText: { ...this.ttsPreviewText }
             }
@@ -1891,6 +1916,9 @@ export class Game_Scene extends Phaser.Scene {
                 }
                 if (typeof state.settings.ttsEnabled === 'boolean') {
                     this.setTtsEnabled(state.settings.ttsEnabled);
+                }
+                if (typeof state.settings.joystickEnabled === 'boolean') {
+                    this.setVirtualJoystickEnabled(state.settings.joystickEnabled);
                 }
                 if (state.settings.ttsVoicePrefs) {
                     const prefs = state.settings.ttsVoicePrefs;

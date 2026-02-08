@@ -10,10 +10,12 @@ export class SettingsWindow extends BaseWindow {
         this.pinyinMode = 'chars';
         this.difficulty = 'normal';
         this.ttsEnabled = true;
+        this.joystickEnabled = false;
         this.onPinyinChange = (mode) => {};
         this.onDifficultyChange = (level) => {};
         this.onTtsChange = (enabled) => {};
         this.onVoicePicker = () => {};
+        this.onJoystickChange = (enabled) => {};
 
         this.displayLabel = scene.add.text(0, 0, 'Chinese Display', labelStyle).setOrigin(0, 0.5);
         this.displayOptions = [
@@ -58,6 +60,15 @@ export class SettingsWindow extends BaseWindow {
         this.voicePickerButton.on('pointerdown', () => {
             this.onVoicePicker();
         });
+
+        this.joystickLabel = scene.add.text(0, 0, 'Virtual Joystick', labelStyle).setOrigin(0, 0.5);
+        this.joystickToggle = scene.add.text(0, 0, '', optionStyle);
+        this.joystickToggle.setInteractive({ useHandCursor: true });
+        this.joystickToggle.on('pointerdown', () => {
+            const next = !this.joystickEnabled;
+            this.setJoystickEnabled(next);
+            this.onJoystickChange(next);
+        });
         this.content.add([
             this.displayLabel,
             ...this.displayOptions,
@@ -65,7 +76,9 @@ export class SettingsWindow extends BaseWindow {
             ...this.difficultyOptions,
             this.ttsLabel,
             this.ttsToggle,
-            this.voicePickerButton
+            this.voicePickerButton,
+            this.joystickLabel,
+            this.joystickToggle
         ]);
 
         this.addResizeListener(() => this.layout());
@@ -73,11 +86,12 @@ export class SettingsWindow extends BaseWindow {
         this.updateUI();
     }
 
-    setCallbacks({ onPinyinChange, onDifficultyChange, onTtsChange, onVoicePicker }) {
+    setCallbacks({ onPinyinChange, onDifficultyChange, onTtsChange, onVoicePicker, onJoystickChange }) {
         this.onPinyinChange = onPinyinChange || ((mode) => {});
         this.onDifficultyChange = onDifficultyChange || ((level) => {});
         this.onTtsChange = onTtsChange || ((enabled) => {});
         this.onVoicePicker = onVoicePicker || (() => {});
+        this.onJoystickChange = onJoystickChange || ((enabled) => {});
     }
 
     setPinyinMode(mode) {
@@ -92,6 +106,11 @@ export class SettingsWindow extends BaseWindow {
 
     setTtsEnabled(enabled) {
         this.ttsEnabled = !!enabled;
+        this.updateUI();
+    }
+
+    setJoystickEnabled(enabled) {
+        this.joystickEnabled = !!enabled;
         this.updateUI();
     }
 
@@ -122,6 +141,13 @@ export class SettingsWindow extends BaseWindow {
             highlight(this.ttsToggle);
         } else {
             dim(this.ttsToggle);
+        }
+
+        this.joystickToggle.setText(`Joystick: ${this.joystickEnabled ? 'On' : 'Off'}`);
+        if (this.joystickEnabled) {
+            highlight(this.joystickToggle);
+        } else {
+            dim(this.joystickToggle);
         }
     }
 
@@ -164,5 +190,12 @@ export class SettingsWindow extends BaseWindow {
         cursorY += 4;
         this.voicePickerButton.x = startX + 10;
         this.voicePickerButton.y = cursorY;
+        cursorY += 24;
+
+        this.joystickLabel.x = startX;
+        this.joystickLabel.y = cursorY;
+        cursorY += 22;
+        this.joystickToggle.x = startX + 10;
+        this.joystickToggle.y = cursorY;
     }
 }
