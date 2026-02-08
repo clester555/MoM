@@ -17,6 +17,7 @@ export class MovementSystem {
         getNearbyCave,
         getNearbyTown,
         getPlayerSpeed,
+        getMoveVector,
         getEquippedWeapon
     }) {
         this.scene = scene;
@@ -36,6 +37,7 @@ export class MovementSystem {
         this.getNearbyCave = getNearbyCave || null;
         this.getNearbyTown = getNearbyTown || null;
         this.getPlayerSpeed = getPlayerSpeed || null;
+        this.getMoveVector = getMoveVector || null;
         this.getEquippedWeapon = getEquippedWeapon || null;
         this.lastCavePromptAt = -Infinity;
         this.cavePromptCooldownMs = 2000;
@@ -68,7 +70,7 @@ export class MovementSystem {
     }
 
     handleMovement(delta) {
-        if (!this.moveKeys || !this.canStartCombat()) {
+        if (!this.canStartCombat()) {
             return;
         }
         let speed = this.getPlayerSpeed ? this.getPlayerSpeed() : this.player.speed;
@@ -79,16 +81,25 @@ export class MovementSystem {
         }
         let dx = 0;
         let dy = 0;
-        if (this.moveKeys.W.isDown) dy -= 1;
-        if (this.moveKeys.S.isDown) dy += 1;
-        if (this.moveKeys.A.isDown) dx -= 1;
-        if (this.moveKeys.D.isDown) dx += 1;
+        if (this.moveKeys) {
+            if (this.moveKeys.W.isDown) dy -= 1;
+            if (this.moveKeys.S.isDown) dy += 1;
+            if (this.moveKeys.A.isDown) dx -= 1;
+            if (this.moveKeys.D.isDown) dx += 1;
+        }
+        if (this.getMoveVector) {
+            const vec = this.getMoveVector() || { x: 0, y: 0 };
+            dx += vec.x || 0;
+            dy += vec.y || 0;
+        }
         if (dx === 0 && dy === 0) {
             return;
         }
         const mag = Math.hypot(dx, dy) || 1;
-        const nextX = (this.playerWorld ? this.playerWorld.x : this.playerCircle.x) + (dx / mag) * speed * (delta / 1000);
-        const nextY = (this.playerWorld ? this.playerWorld.y : this.playerCircle.y) + (dy / mag) * speed * (delta / 1000);
+        dx /= mag;
+        dy /= mag;
+        const nextX = (this.playerWorld ? this.playerWorld.x : this.playerCircle.x) + dx * speed * (delta / 1000);
+        const nextY = (this.playerWorld ? this.playerWorld.y : this.playerCircle.y) + dy * speed * (delta / 1000);
         let tile = null;
         if (this.getTileAtWorld) {
             tile = this.getTileAtWorld(nextX, nextY);
@@ -119,8 +130,8 @@ export class MovementSystem {
                 speed *= 0.8;
             }
         }
-        const vx = (dx / mag) * speed * (delta / 1000);
-        const vy = (dy / mag) * speed * (delta / 1000);
+        const vx = dx * speed * (delta / 1000);
+        const vy = dy * speed * (delta / 1000);
         if (this.playerWorld) {
             this.playerWorld.x += vx;
             this.playerWorld.y += vy;

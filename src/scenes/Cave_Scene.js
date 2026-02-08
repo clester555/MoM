@@ -42,6 +42,7 @@ export class Cave_Scene extends Phaser.Scene {
         this.inventorySystem = this.caveData?.inventorySystem || null;
         this.lootPool = Array.isArray(this.caveData?.lootPool) ? this.caveData.lootPool : [];
         this.dragState = null;
+        this.joystick = null;
         this.spellHotbarSpells = Array.isArray(this.caveData?.spellHotbar) ? this.caveData.spellHotbar : [];
 
         this.buildLevel(this.currentLevel);
@@ -181,8 +182,15 @@ export class Cave_Scene extends Phaser.Scene {
 
         this.input.on('pointerup', () => {
             this.dragState = null;
+            this.handleJoystickPointerUp();
         });
-        this.input.on('pointermove', (pointer) => this.handleWindowDrag(pointer));
+        this.input.on('pointerdown', (pointer) => {
+            this.handleJoystickPointerDown(pointer);
+        });
+        this.input.on('pointermove', (pointer) => {
+            this.handleWindowDrag(pointer);
+            this.handleJoystickPointerMove(pointer);
+        });
         this.input.on('pointermove', (pointer) => this.updateCursorItemPosition(pointer));
 
         this.registerWindowDrag(this.inventoryWindow);
@@ -190,6 +198,8 @@ export class Cave_Scene extends Phaser.Scene {
         this.registerWindowDrag(this.statusWindow);
         this.registerWindowDrag(this.lootWindow);
         this.registerWindowDrag(this.combatWindow);
+
+        this.buildVirtualJoystick();
     }
 
     update(_, delta) {
@@ -226,12 +236,17 @@ export class Cave_Scene extends Phaser.Scene {
         if (this.keys.S.isDown) dy += 1;
         if (this.keys.A.isDown) dx -= 1;
         if (this.keys.D.isDown) dx += 1;
+        const joystick = this.getJoystickVector();
+        dx += joystick.x || 0;
+        dy += joystick.y || 0;
         if (dx === 0 && dy === 0) {
             return;
         }
         const mag = Math.hypot(dx, dy) || 1;
-        const vx = (dx / mag) * speed * (delta / 1000);
-        const vy = (dy / mag) * speed * (delta / 1000);
+        const nx = dx / mag;
+        const ny = dy / mag;
+        const vx = nx * speed * (delta / 1000);
+        const vy = ny * speed * (delta / 1000);
 
         const nextX = this.player.x + vx;
         const nextY = this.player.y + vy;
@@ -239,6 +254,137 @@ export class Cave_Scene extends Phaser.Scene {
             this.player.x = nextX;
             this.player.y = nextY;
         }
+    }
+
+    buildVirtualJoystick() {
+        const radius = 60;
+        const knobRadius = 22;
+        const base = this.add.circle(0, 0, radius, 0x0f172a, 0.6);
+        base.setStrokeStyle(2, 0x334155, 0.9);
+        const knob = this.add.circle(0, 0, knobRadius, 0x94a3b8, 0.8);
+        base.setScrollFactor(0);
+        knob.setScrollFactor(0);
+        base.setDepth(50);
+        knob.setDepth(51);
+
+        this.joystick = {
+            active: false,
+            pointerId: null,
+            baseX: 0,
+            baseY: 0,
+            radius,
+            knobRadius,
+            base,
+            knob,
+            vector: { x: 0, y: 0 }
+        };
+        this.layoutVirtualJoystick();
+        this.scale.on('resize', () => this.layoutVirtualJoystick());
+    }
+
+    layoutVirtualJoystick() {
+        if (!this.joystick) {
+            return;
+        }
+        const margin = 80;
+        const baseX = margin;
+        const baseY = this.scale.height - margin;
+        this.joystick.baseX = baseX;
+        this.joystick.baseY = baseY;
+        this.joystick.base.x = baseX;
+        this.joystick.base.y = baseY;
+        this.joystick.knob.x = baseX;
+        this.joystick.knob.y = baseY;
+    }
+
+    handleJoystickPointerDown(pointer) {
+        if (!this.joystick) {
+            return false;
+        }
+        const x = Number.isFinite(pointer.x) ? pointer.x : pointer.worldX;
+        const y = Number.isFinite(pointer.y) ? pointer.y : pointer.worldY;
+        const dx = x - this.joystick.baseX;
+        const dy = y - this.joystick.baseY;
+        const dist = Math.hypot(dx, dy);
+        if (dist > this.joystick.radius * 1.25) {
+            return false;
+        }
+        if (this.isPointerOverWindow(pointer)) {
+            return false;
+        }
+        this.joystick.active = true;
+        this.joystick.pointerId = pointer.id;
+        this.updateJoystickFromPointer(x, y);
+        return true;
+    }
+
+    handleJoystickPointerMove(pointer) {
+        if (!this.joystick?.active) {
+            return;
+        }
+        if (this.joystick.pointerId !== null && pointer.id !== this.joystick.pointerId) {
+            return;
+        }
+        const x = Number.isFinite(pointer.x) ? pointer.x : pointer.worldX;
+        const y = Number.isFinite(pointer.y) ? pointer.y : pointer.worldY;
+        this.updateJoystickFromPointer(x, y);
+    }
+
+    handleJoystickPointerUp() {
+        if (!this.joystick) {
+            return;
+        }
+        this.joystick.active = false;
+        this.joystick.pointerId = null;
+        this.joystick.vector = { x: 0, y: 0 };
+        this.joystick.knob.x = this.joystick.baseX;
+        this.joystick.knob.y = this.joystick.baseY;
+    }
+
+    updateJoystickFromPointer(x, y) {
+        const dx = x - this.joystick.baseX;
+        const dy = y - this.joystick.baseY;
+        const dist = Math.hypot(dx, dy);
+        const max = this.joystick.radius;
+        const clamped = dist > max ? max / dist : 1;
+        const nx = dx * clamped;
+        const ny = dy * clamped;
+        this.joystick.knob.x = this.joystick.baseX + nx;
+        this.joystick.knob.y = this.joystick.baseY + ny;
+        this.joystick.vector = {
+            x: max > 0 ? nx / max : 0,
+            y: max > 0 ? ny / max : 0
+        };
+    }
+
+    getJoystickVector() {
+        return this.joystick?.active ? this.joystick.vector : { x: 0, y: 0 };
+    }
+
+    isPointerOverWindow(pointer) {
+        const x = Number.isFinite(pointer.worldX) ? pointer.worldX : pointer.x;
+        const y = Number.isFinite(pointer.worldY) ? pointer.worldY : pointer.y;
+        const windows = [
+            this.inventoryWindow,
+            this.messageWindow,
+            this.statusWindow,
+            this.lootWindow,
+            this.combatWindow
+        ].filter(Boolean);
+        for (let i = 0; i < windows.length; i += 1) {
+            const win = windows[i];
+            if (!win?.container?.visible || !win?.bg) {
+                continue;
+            }
+            const left = win.container.x - win.bg.width / 2;
+            const right = win.container.x + win.bg.width / 2;
+            const top = win.container.y - win.bg.height / 2;
+            const bottom = win.container.y + win.bg.height / 2;
+            if (x >= left && x <= right && y >= top && y <= bottom) {
+                return true;
+            }
+        }
+        return false;
     }
 
     updateEnemies(delta) {
