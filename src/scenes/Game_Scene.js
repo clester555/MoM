@@ -359,6 +359,9 @@ export class Game_Scene extends Phaser.Scene {
             playerWorld: this.playerWorld,
             debugWindow: this.debugWindow
         });
+        this.events.on('resume', () => {
+            this.forceWorldRedraw();
+        });
 
         this.uiController.hideAll([
             this.settingsWindow,
@@ -469,7 +472,7 @@ export class Game_Scene extends Phaser.Scene {
         }
         const margin = 80;
         const baseX = margin;
-        const baseY = this.scale.height - margin;
+        const baseY = this.scale.height - margin - 20;
         this.joystick.baseX = baseX;
         this.joystick.baseY = baseY;
         this.joystick.base.x = baseX;
@@ -1198,6 +1201,21 @@ export class Game_Scene extends Phaser.Scene {
     setPlayerWorld(x, y) {
         this.playerWorld.x = x;
         this.playerWorld.y = y;
+    }
+
+    forceWorldRedraw() {
+        if (!this.worldSystem) {
+            return;
+        }
+        this.worldSystem.chunks?.forEach((chunk) => {
+            if (chunk?.graphics) {
+                chunk.graphics.clear();
+            }
+        });
+        if (this.worldSystem.spawnGraphics) {
+            this.worldSystem.spawnGraphics.clear();
+        }
+        this.worldUpdateSystem?.update(this.time?.now ?? 0);
     }
 
     getSpawnNearTown(town) {

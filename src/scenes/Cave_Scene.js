@@ -303,7 +303,7 @@ export class Cave_Scene extends Phaser.Scene {
         }
         const margin = 80;
         const baseX = margin;
-        const baseY = this.scale.height - margin;
+        const baseY = this.scale.height - margin - 20;
         this.joystick.baseX = baseX;
         this.joystick.baseY = baseY;
         this.joystick.base.x = baseX;

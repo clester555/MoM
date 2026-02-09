@@ -85,7 +85,7 @@ export class Town_Scene extends Phaser.Scene {
             inventorySize: this.inventorySystem?.inventorySize || 20
         });
         this.inventoryWindow.container.setDepth(20);
-        this.inventoryWindow.setVisible(false);
+        this.inventoryWindow.setVisible(true);
         this.inventoryWindow.setCloseHandler(() => this.inventoryWindow.setVisible(false));
 
         this.buildCursorItem();
@@ -603,6 +603,9 @@ export class Town_Scene extends Phaser.Scene {
                     overworld.setPlayerWorld(spawnX, spawnY);
                 }
             }
+        }
+        if (typeof overworld?.forceWorldRedraw === 'function') {
+            overworld.forceWorldRedraw();
         }
         this.scene.resume(returnScene);
         this.scene.stop();
